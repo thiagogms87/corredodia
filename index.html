@@ -1434,18 +1434,18 @@
     </div>
 
     <div class="card-tabs" id="cardTabs">
-      <button type="button" class="card-tab" data-mode="classic" aria-pressed="true">Clássico</button>
+      <button type="button" class="card-tab" data-mode="classic" aria-pressed="false">Clássico</button>
       <button type="button" class="card-tab" data-mode="poster" aria-pressed="false">Poster</button>
-      <button type="button" class="card-tab" data-mode="full" aria-pressed="false">Foto Cheia</button>
+      <button type="button" class="card-tab" data-mode="full" aria-pressed="true">Minha Foto</button>
       <button type="button" class="card-tab" data-mode="sticker" aria-pressed="false">Selo PNG</button>
     </div>
 
     <div class="prev-wrap" id="prevWrap">
-      <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+      <canvas id="cardCanvas" width="1080" height="1920"></canvas>
     </div>
 
     <input type="file" id="inPhoto" accept="image/*" hidden>
-    <div class="photo-row" id="photoRow" hidden>
+    <div class="photo-row" id="photoRow">
       <button type="button" class="btn btn-soft" id="btnPickPhoto">Escolher foto</button>
       <button type="button" class="btn" id="btnResetArt">Remover foto</button>
     </div>
@@ -2581,12 +2581,15 @@ function drawCardCanvas() {
 
   if (activeCardMode === "classic") {
     c.width = 1080;
-    c.height = 1350;
+    c.height = 1920;
     ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillRect(0, 0, 1080, 1920);
 
     ctx.fillStyle = "#FFD400";
-    ctx.fillRect(0, 0, 1080, 260);
+    ctx.fillRect(0, 0, 1080, 545);
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 1415, 1080, 505);
+    ctx.translate(0, 285); // centraliza o conteúdo na área segura do Story
     ctx.fillStyle = "#111827";
     ctx.font = "700 32px Inter, sans-serif";
     ctx.textAlign = "left";
@@ -2634,12 +2637,13 @@ function drawCardCanvas() {
 
   } else if (activeCardMode === "poster") {
     c.width = 1080;
-    c.height = 1350;
+    c.height = 1920;
     ctx.fillStyle = "#111827";
-    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillRect(0, 0, 1080, 1920);
 
     ctx.fillStyle = "#FFD400";
     ctx.fillRect(0, 0, 1080, 22);
+    ctx.translate(0, 285);
 
     rrect(ctx, 72, 86, 370, 64, 32);
     ctx.fillStyle = "#FFD400";
@@ -2690,26 +2694,29 @@ function drawCardCanvas() {
 
   } else if (activeCardMode === "full") {
     c.width = 1080;
-    c.height = 1350;
+    c.height = 1920;
     if (activeCardPhoto) {
-      drawCoverImage(ctx, activeCardPhoto, 0, 0, 1080, 1350);
+      drawCoverImage(ctx, activeCardPhoto, 0, 0, 1080, 1920);
     } else {
-      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
-      bgGrad.addColorStop(0, "#1F2937");
-      bgGrad.addColorStop(1, "#0B0F19");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 1080, 1350);
+      ctx.fillStyle = "#1F2937";
+      ctx.fillRect(0, 0, 1080, 1920);
+      ctx.fillStyle = "#D1D5DB";
+      ctx.font = "700 44px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Toque em “Escolher foto”", 540, 700);
     }
 
-    const overlay = ctx.createLinearGradient(0, 480, 0, 1350);
-    overlay.addColorStop(0, "rgba(17,24,39,0.05)");
-    overlay.addColorStop(1, "rgba(17,24,39,0.92)");
+    // fumê sobre a foto inteira, mais forte embaixo
+    const overlay = ctx.createLinearGradient(0, 0, 0, 1920);
+    overlay.addColorStop(0, "rgba(0,0,0,0.30)");
+    overlay.addColorStop(0.5, "rgba(0,0,0,0.35)");
+    overlay.addColorStop(1, "rgba(0,0,0,0.75)");
     ctx.fillStyle = overlay;
-    ctx.fillRect(0, 480, 1080, 870);
+    ctx.fillRect(0, 0, 1080, 1920);
 
-    const fx = 64, fy = 710, fw = 952, fh = 430;
+    const fx = 64, fy = 1140, fw = 952, fh = 430;
     rrect(ctx, fx, fy, fw, fh, 30);
-    ctx.fillStyle = "rgba(17,24,39,0.82)";
+    ctx.fillStyle = "rgba(17,24,39,0.60)";
     ctx.fill();
     rrect(ctx, fx + 28, fy + 38, 12, fh - 76, 6);
     ctx.fillStyle = "#FFD400";
@@ -2734,10 +2741,10 @@ function drawCardCanvas() {
     ctx.textAlign = "center";
     ctx.fillStyle = "#FFD400";
     ctx.font = "400 58px 'Bebas Neue', Impact, sans-serif";
-    ctx.fillText("CORRE DO DIA", 540, 1240);
+    ctx.fillText("CORRE DO DIA", 540, 1645);
     ctx.fillStyle = "#D1D5DB";
     ctx.font = "500 26px Inter, sans-serif";
-    ctx.fillText("Um corre pra vida corrida", 540, 1286);
+    ctx.fillText("Um corre pra vida corrida", 540, 1691);
 
   } else {
     c.width = 1080;
@@ -2792,7 +2799,7 @@ function getCanvasBlob() {
 function setCardMode(mode) {
   activeCardMode = mode;
   [...$("#cardTabs").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-  $("#photoRow").hidden = (mode !== "full");
+  $("#btnResetArt").hidden = (mode !== "full");
   $("#prevWrap").classList.toggle("checker", mode === "sticker");
   drawCardCanvas();
 }
@@ -2802,7 +2809,7 @@ function openCardModal(workout) {
   activeCardWorkout = workout;
   activeCardPhoto = null;
   $("#cardModal").hidden = false;
-  setCardMode("classic");
+  setCardMode("full");
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => drawCardCanvas());
   }
@@ -2825,8 +2832,9 @@ $("#inPhoto").addEventListener("change", e => {
     const img = new Image();
     img.onload = () => {
       activeCardPhoto = img;
-      drawCardCanvas();
+      setCardMode("full");
     };
+    img.onerror = () => showToast("Não consegui abrir essa foto. Tente outra (JPG ou PNG).");
     img.src = reader.result;
   };
   reader.readAsDataURL(file);
