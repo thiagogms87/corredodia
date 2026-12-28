@@ -3107,13 +3107,13 @@ function drawFitText(ctx, text, x, y, maxWidth, weight, size, family, minSize = 
 
 function getSealDimensions(style, showBrand) {
   if (style === "compact") {
-    return { w: 740, h: showBrand ? 295 : 235 };
+    return { w: 740, h: showBrand ? 255 : 200 };
   }
   if (style === "clean") {
-    return { w: 860, h: showBrand ? 360 : 295 };
+    return { w: 860, h: showBrand ? 345 : 280 };
   }
   // fume
-  return { w: 920, h: showBrand ? 445 : 375 };
+  return { w: 920, h: showBrand ? 390 : 325 };
 }
 
 function clampSealPos() {
@@ -3134,7 +3134,6 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
   const dtRaw = formatDatePT(w.ts || Date.now());
   const dtText = dtRaw.charAt(0).toUpperCase() + dtRaw.slice(1);
   const shortDt = formatShortDate(w.ts || Date.now());
-  const feelTxt = w.feel || "Bom";
   const actName = String(w.activity || "Treino").toUpperCase();
   const minutes = Number(w.minutes || 1);
   const hasKm = Number(w.km || 0) > 0;
@@ -3181,7 +3180,7 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
     }
 
     // Barra amarela lateral
-    rrect(ctx, x0 + 28, y0 + 36, 12, bh - 72, 6);
+    rrect(ctx, x0 + 28, y0 + 34, 12, bh - 68, 6);
     ctx.fillStyle = "#FFD400";
     ctx.fill();
 
@@ -3189,21 +3188,18 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
     const maxW = bw - 102;
     ctx.textAlign = "left";
     ctx.fillStyle = "#FFD400";
-    drawFitText(ctx, actName, tx, y0 + 112, maxW, "400", 80, "'Bebas Neue', Impact, sans-serif", 42);
+    drawFitText(ctx, actName, tx, y0 + 108, maxW, "400", 80, "'Bebas Neue', Impact, sans-serif", 42);
 
     ctx.fillStyle = "#FFFFFF";
     const mainMetric = hasKm ? `${minutes} MIN · ${kmLabel.toUpperCase()}` : `${minutes} MINUTOS`;
-    drawFitText(ctx, mainMetric, tx, y0 + 220, maxW, "400", 100, "'Bebas Neue', Impact, sans-serif", 50);
+    drawFitText(ctx, mainMetric, tx, y0 + 216, maxW, "400", 100, "'Bebas Neue', Impact, sans-serif", 50);
 
     ctx.fillStyle = "#E5E5E5";
-    drawFitText(ctx, `Sensação: ${feelTxt} · ${shortDt}`, tx, y0 + 292, maxW, "700", 30, "Inter, sans-serif", 20);
-
-    ctx.fillStyle = "#D4D4D4";
-    drawFitText(ctx, dtText, tx, y0 + 340, maxW, "500", 24, "Inter, sans-serif", 18);
+    drawFitText(ctx, dtText, tx, y0 + 282, maxW, "600", 28, "Inter, sans-serif", 18);
 
     if (sealShowBrand) {
       ctx.fillStyle = "#FFD400";
-      drawFitText(ctx, "CORRE DO DIA  ·  Um corre pra vida corrida", tx, y0 + 404, maxW, "800", 26, "Inter, sans-serif", 18);
+      drawFitText(ctx, "CORRE DO DIA  ·  Um corre pra vida corrida", tx, y0 + 348, maxW, "800", 26, "Inter, sans-serif", 18);
     }
 
   } else if (activeSealStyle === "compact") {
@@ -3236,7 +3232,7 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
       ctx.restore();
     }
 
-    rrect(ctx, x0 + 24, y0 + 28, 10, bh - 56, 5);
+    rrect(ctx, x0 + 24, y0 + 26, 10, bh - 52, 5);
     ctx.fillStyle = "#FFD400";
     ctx.fill();
 
@@ -3244,20 +3240,15 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
     const maxW = bw - 88;
     ctx.textAlign = "left";
     ctx.fillStyle = "#FFD400";
-    drawFitText(ctx, `${actName} · ${shortDt}`, tx, y0 + 82, maxW, "400", 54, "'Bebas Neue', Impact, sans-serif", 32);
+    drawFitText(ctx, `${actName} · ${shortDt}`, tx, y0 + 78, maxW, "400", 54, "'Bebas Neue', Impact, sans-serif", 32);
 
     ctx.fillStyle = "#FFFFFF";
     const compactMetric = hasKm ? `${minutes} MIN · ${kmLabel.toUpperCase()}` : `${minutes} MIN`;
-    drawFitText(ctx, compactMetric, tx, y0 + 172, maxW, "400", 88, "'Bebas Neue', Impact, sans-serif", 46);
+    drawFitText(ctx, compactMetric, tx, y0 + 168, maxW, "400", 88, "'Bebas Neue', Impact, sans-serif", 46);
 
     if (sealShowBrand) {
-      ctx.fillStyle = "#E5E5E5";
-      drawFitText(ctx, `Sensação: ${feelTxt}`, tx, y0 + 220, maxW, "600", 24, "Inter, sans-serif", 18);
       ctx.fillStyle = "#FFD400";
-      drawFitText(ctx, "CORRE DO DIA", tx, y0 + 266, maxW, "400", 40, "'Bebas Neue', Impact, sans-serif", 26);
-    } else {
-      ctx.fillStyle = "#E5E5E5";
-      drawFitText(ctx, `Sensação: ${feelTxt}`, tx, y0 + 212, maxW, "600", 24, "Inter, sans-serif", 18);
+      drawFitText(ctx, "CORRE DO DIA", tx, y0 + 224, maxW, "400", 40, "'Bebas Neue', Impact, sans-serif", 26);
     }
 
   } else {
@@ -3285,18 +3276,18 @@ function drawSealWidget(ctx, w, cx, cy, scale, isSticker) {
     const maxW = bw - 74;
     ctx.textAlign = "left";
     ctx.fillStyle = "#FFD400";
-    drawFitText(ctx, actName, tx, y0 + 96, maxW, "400", 78, "'Bebas Neue', Impact, sans-serif", 42);
+    drawFitText(ctx, actName, tx, y0 + 92, maxW, "400", 78, "'Bebas Neue', Impact, sans-serif", 42);
 
     ctx.fillStyle = "#FFFFFF";
     const cleanMetric = hasKm ? `${minutes} MIN · ${kmLabel.toUpperCase()}` : `${minutes} MINUTOS`;
-    drawFitText(ctx, cleanMetric, tx, y0 + 204, maxW, "400", 104, "'Bebas Neue', Impact, sans-serif", 52);
+    drawFitText(ctx, cleanMetric, tx, y0 + 198, maxW, "400", 104, "'Bebas Neue', Impact, sans-serif", 52);
 
     ctx.fillStyle = "#F4F4F4";
-    drawFitText(ctx, `Sensação: ${feelTxt} · ${shortDt}`, tx, y0 + 266, maxW, "700", 30, "Inter, sans-serif", 20);
+    drawFitText(ctx, dtText, tx, y0 + 254, maxW, "600", 28, "Inter, sans-serif", 18);
 
     if (sealShowBrand) {
       ctx.fillStyle = "#FFD400";
-      drawFitText(ctx, "CORRE DO DIA", tx, y0 + 332, maxW, "400", 48, "'Bebas Neue', Impact, sans-serif", 28);
+      drawFitText(ctx, "CORRE DO DIA", tx, y0 + 318, maxW, "400", 48, "'Bebas Neue', Impact, sans-serif", 28);
     }
   }
 
@@ -3312,7 +3303,6 @@ function drawCardCanvas() {
 
   const dtRaw = formatDatePT(w.ts || Date.now());
   const dtText = dtRaw.charAt(0).toUpperCase() + dtRaw.slice(1);
-  const feelTxt = w.feel || "Bom";
   const actName = String(w.activity || "Treino").toUpperCase();
   const minutes = Number(w.minutes || 1);
   const hasKm = Number(w.km || 0) > 0;
@@ -3350,8 +3340,8 @@ function drawCardCanvas() {
       drawFitText(ctx, kmLabel.toUpperCase(), 104, 628, 356, "400", 64, "'Bebas Neue', Impact, sans-serif", 34);
     }
 
-    const boxY = hasKm ? 710 : 620;
-    rrect(ctx, 72, boxY, 936, 260, 28);
+    const boxY = hasKm ? 740 : 650;
+    rrect(ctx, 72, boxY, 936, 175, 28);
     ctx.fillStyle = "#F4F4F4";
     ctx.fill();
     ctx.strokeStyle = "#E5E5E5";
@@ -3359,9 +3349,7 @@ function drawCardCanvas() {
     ctx.stroke();
 
     ctx.fillStyle = "#0A0A0A";
-    drawFitText(ctx, `Sensação: ${feelTxt}`, 116, boxY + 95, 848, "700", 40, "Inter, sans-serif", 24);
-    ctx.fillStyle = "#737373";
-    drawFitText(ctx, dtText, 116, boxY + 175, 848, "600", 32, "Inter, sans-serif", 22);
+    drawFitText(ctx, dtText, 116, boxY + 100, 848, "700", 34, "Inter, sans-serif", 22);
 
     ctx.fillStyle = "#0A0A0A";
     ctx.fillRect(0, 1130, 1080, 220);
@@ -3410,13 +3398,11 @@ function drawCardCanvas() {
       drawFitText(ctx, kmLabel.toUpperCase(), 72, 700, 936, "400", 84, "'Bebas Neue', Impact, sans-serif", 42);
     }
 
-    rrect(ctx, 72, 765, 936, 250, 28);
+    rrect(ctx, 72, 785, 936, 175, 28);
     ctx.fillStyle = "#1A1A1A";
     ctx.fill();
-    ctx.fillStyle = "#FFD400";
-    drawFitText(ctx, `Sensação: ${feelTxt}`, 116, 855, 848, "700", 38, "Inter, sans-serif", 24);
-    ctx.fillStyle = "#D4D4D4";
-    drawFitText(ctx, dtText, 116, 935, 848, "500", 32, "Inter, sans-serif", 22);
+    ctx.fillStyle = "#E5E5E5";
+    drawFitText(ctx, dtText, 116, 886, 848, "600", 34, "Inter, sans-serif", 22);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#FFD400";
